@@ -1,0 +1,23 @@
+package com.aditya.user_service.controller;
+
+import com.aditya.user_service.dto.RegisterUserRequest;
+import com.aditya.user_service.entity.User;
+import com.aditya.user_service.service.UserService;
+import com.aditya.user_service.serviceImpl.UserServiceImpl;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/users")
+public class UserController {
+    private final UserService userService;
+
+    public UserController(UserService userService){
+        this.userService=userService;
+    }
+
+    @PostMapping("/register")
+    public User register(@RequestBody RegisterUserRequest request){
+        return userService.registerUser(request);
+    }
+
+}
