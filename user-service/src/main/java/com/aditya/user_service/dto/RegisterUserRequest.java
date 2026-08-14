@@ -1,8 +1,15 @@
 package com.aditya.user_service.dto;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 public class RegisterUserRequest {
+    @NotBlank
     private String name;
+    @Email
     private String email;
+    @NotBlank
     private String password;
 
     public void setName(){

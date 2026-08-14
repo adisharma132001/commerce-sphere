@@ -1,13 +1,15 @@
 package com.aditya.user_service.serviceImpl;
 
 import com.aditya.user_service.dto.RegisterUserRequest;
+import com.aditya.user_service.dto.UserResponse;
 import com.aditya.user_service.entity.User;
 import com.aditya.user_service.repo.UserRepo;
 import com.aditya.user_service.service.UserService;
 import org.springframework.stereotype.Service;
 
 @Service
-public class UserServiceImpl implements UserService {
+public
+class UserServiceImpl implements UserService {
 
     private final UserRepo userRepo;
 
@@ -16,12 +18,22 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public User registerUser(RegisterUserRequest request) {
+    public UserResponse registerUser(RegisterUserRequest request) {
         User user= new User(
                 request.getName(),
                 request.getEmail(),
                 request.getPassword()
         );
-        return userRepo.save(user);
+        User savedUser = userRepo.save(user);
+
+        System.out.println("ID BEFORE RESPONSE = " + savedUser.getId());
+
+        UserResponse response= new UserResponse(
+                savedUser.getId(),
+                savedUser.getName(),
+                savedUser.getEmail()
+        );
+        System.out.println("RESPONSE ID = " + response.getId());
+        return response;
     }
 }
