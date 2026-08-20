@@ -1,5 +1,7 @@
 package com.aditya.user_service.exception;
 
+import com.aditya.user_service.dto.ApiErrorResponse;
+import com.aditya.user_service.dto.ApiResponse;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -17,6 +19,10 @@ public class GlobalExceptionHandler {
             for(FieldError error : ex.getBindingResult().getFieldErrors()){
                 errors.put(error.getField(), error.getDefaultMessage());
             }
-            return ResponseEntity.badRequest().body(errors);
+        ApiErrorResponse response= new ApiErrorResponse(
+                "Validation error",
+                errors
+        );
+            return ResponseEntity.badRequest().body(response);
     }
 }
